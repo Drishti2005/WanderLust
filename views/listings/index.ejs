@@ -1,0 +1,146 @@
+
+<% layout("/layouts/boilerplate") %>
+    
+
+<style>
+  .filters-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  /* scrollable icons */
+  #filters {
+    display: flex;
+    flex-wrap: nowrap;
+    text-align: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    flex: 1;     
+    padding-top: 1rem;          /* take available space */
+  }
+  #filters::-webkit-scrollbar {
+    display: none;         /* Chrome/Safari */
+  }
+
+  .filter {
+    flex: 0 0 auto;
+    text-align: center;
+    margin-right: 2rem;
+    opacity: 0.7;
+  }
+  .filter:hover {
+    opacity: 1;
+    cursor: pointer;
+  }
+  .filter p {
+    font-size: 0.8rem;
+  }
+
+  /* scroll buttons */
+  .scroll-btn {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    margin: 0 5px;
+  }
+
+  /* tax toggle fixed */
+  .tax-toggle {
+    border: 1px solid black;
+    border-radius: 1rem;
+    height: 3rem;
+    padding: 1rem;
+    flex-shrink: 0; /* prevent collapsing */
+    margin-left: 3rem;
+    display: flex;
+    align-items: center;
+  }
+  
+</style>
+
+<div class="filters-wrapper">
+  <!-- Left scroll button -->
+  <button class="scroll-btn" onclick="scrollLeft()">&#8249;</button>
+  
+
+  <!-- Scrollable filters -->
+  <div id="filters">
+    <div class="filter"><i class="fa-solid fa-fire"></i><p>Trending</p></div>
+    <div class="filter"><i class="fa-solid fa-bed"></i><p>Rooms</p></div>
+    <div class="filter"><i class="fa-solid fa-mountain-city"></i><p>Iconic Cities</p></div>
+    <div class="filter"><i class="fa-solid fa-mountain"></i><p>Mountains</p></div>
+    <div class="filter"><i class="fa-brands fa-fort-awesome"></i><p>Castles</p></div>
+    <div class="filter"><i class="fa-solid fa-snowflake"></i><p>Arctic</p></div>
+    <div class="filter"><i class="fa-solid fa-campground"></i><p>Camping</p></div>
+    <div class="filter"><i class="fa-solid fa-cow"></i><p>Farms</p></div>
+    <div class="filter"><i class="fa-solid fa-umbrella-beach"></i><p>Beaches</p></div>
+    <div class="filter"><i class="fa-solid fa-wine-bottle"></i><p>Vineyards</p></div>
+    <div class="filter"><i class="fa-solid fa-landmark-dome"></i><p>Domes</p></div>
+  </div>
+
+  <!-- Right scroll button -->
+  <button class="scroll-btn" onclick="scrollRight()">&#8250;</button>
+
+  <!-- Fixed toggle -->
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch">
+      <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+      <label class="form-check-label" for="switchCheckDefault">Display total after Taxes</label>
+    </div>
+  </div>
+</div>
+
+<script>
+  const filters = document.getElementById("filters");
+  window.scrollLeft=function scrollLeft() {
+    filters.scrollBy({ left: -200, behavior: 'smooth' });
+  }
+  window.scrollRight=function scrollRight() {
+    filters.scrollBy({ left: 200, behavior: 'smooth' });
+  }
+</script>
+
+
+
+    <div class="row row-cols-lg-3 row-col-md-2 row-col-sm-1 mt-3">
+        <% for(let listing of allListings){ %>
+            <a href="/listings/<%=listing._id%>" class="listing-link">
+            <div class="card col listing-card">
+                <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_image " style="height: 20rem;">
+                <div class="card-img-overlay"></div>
+                <div class="card-body">
+                    <p class="card-text">
+                       <b> <%=listing.title%></b><br>
+                    
+                        &#8377 <%=listing.price.toLocaleString("en-IN")%>/night
+                    <i class="tax-info"> &nbsp; &nbsp;+18% GST</i>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                        card’s content.</p>
+                    <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+                </div>
+            </div>
+            </a>
+            <%}%>
+    </div>
+   
+
+
+<script>
+    let taxSwitch=document.getElementById("switchCheckDefault");
+    taxSwitch.addEventListener("click",()=>{
+        let taxInfo=document.getElementsByClassName("tax-info");
+        for(info of taxInfo){
+            if(info.style.display!="inline"){
+                info.style.display="inline";
+            }else{
+                info.style.display="none";
+            }
+            
+        }
+    })
+</script>
